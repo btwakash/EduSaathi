@@ -1171,8 +1171,8 @@ $('cust').onclick=()=>go('profile','custom');
 <script type="text/plain" data-app>
 {const PG=[['home','home'],['study','classes'],['study','doubts'],['planner','planner'],['planner','agenda'],['connect','community'],['connect','career'],['profile','profile']],M=document.querySelector('main'),B=document.body,E='cubic-bezier(.22,1,.36,1)';
 let sx=0,sy=0,st=0,sw=0,dx=0,nb=null,cs=null,busy=0,W=innerWidth;
-const idx=()=>PG.findIndex(p=>p[0]===curG&&p[1]===curS[curG]),el=i=>$(PG[i][1]),mo=()=>document.documentElement.dataset.mo==='off';
-let lm=0,pk='',pr=null,fz=0,sy0=0,go_=null,gi_=null,sgs=null,ph=[],raf=0,pa=null;
+const idx=()=>PG.findIndex(p=>p[0]===curG&&p[1]===curS[curG]),el=i=>$(PG[i][1]),mo=()=>document.documentElement.dataset.mo==='off'||!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let lm=0,pk='',pr=null,fz=0,sy0=0,go_=null,gi_=null,sgs=null,ph=[],raf=0,pa=null,navTimer=0;
 const TT=.42,EZ='cubic-bezier(.32,.72,0,1)';
 const lay=()=>[cs,nb,go_,gi_].filter(Boolean);
 function ghost(src,r){const g=src.cloneNode(true);g.removeAttribute('id');g.classList.add('sgh');g.style.cssText='display:flex;position:fixed;z-index:3;margin:0;pointer-events:none;will-change:transform;top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px';document.body.append(g);return g}
@@ -1203,12 +1203,13 @@ document.addEventListener('touchmove',e=>{lm=Date.now();if(!sw)return;const t=e.
 dx=t.clientX-sx;const n=idx()+(dx<0?1:-1);if(n<0||n>=PG.length)return;if(nb!==el(n)){nb.style.cssText='';prep(n);pa=null}pa=[dx,dx];if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(pa&&sw===2&&cs&&nb)pos(pa[0],pa[1])})},{passive:true});
 document.addEventListener('touchend',()=>{if(sw!==2){sw=0;return}sw=0;pa=null;if(raf){cancelAnimationFrame(raf);raf=0}if(cs&&nb)pos(dx,dx);const i=idx(),d=dx<0?-1:1,n=i+(dx<0?1:-1),v=Math.abs(dx)/(Date.now()-st||1),ok=(Math.abs(dx)>innerWidth*.28||v>.5)&&n>=0&&n<PG.length;busy=1;
 if(ok)navNow(PG[n][0]);fin(d,ok);if(!ok&&window.__pillMv)window.__pillMv();
-setTimeout(()=>{try{if(ok)window.__go0(PG[n][0],PG[n][1])}finally{try{clean(ok)}catch(e){}busy=0}},(mo()?0:TT*1000)+30)},{passive:true});
+navTimer=setTimeout(()=>{navTimer=0;try{if(ok)window.__go0(PG[n][0],PG[n][1])}finally{try{clean(ok)}catch(e){}busy=0}},(mo()?0:TT*1000)+30)},{passive:true});
 document.addEventListener('touchcancel',()=>{if(sw===2){try{if(cs&&nb){pos(0,1);clean(0)}}catch(e){}hard();window.__pillMv&&window.__pillMv()}sw=0},{passive:true});
 /* animated tab / sub-tab taps */
 const g0o=go,g0=(g,s,np)=>{B.classList.add('nt');const r=g0o(g,s,np);mark();requestAnimationFrame(()=>requestAnimationFrame(()=>B.classList.remove('nt')));return r};window.__go0=g0;window.go=function(g,s,np){if(sw===2){sw=0;pa=null;if(raf){cancelAnimationFrame(raf);raf=0}try{clean(0)}catch(e){}hard()}const gr=NV.find(x=>x[0]===g),sub=s||(curS[g]==='custom'?0:curS[g])||gr[1][0],f=idx(),n=PG.findIndex(p=>p[0]===g&&p[1]===sub);
-if(np||busy||f<0||n<0||n===f||mo()||B.classList.contains('yfs'))return g0(g,s,np);busy=1;const d=n>f?-1:1;try{prep(n);pos(0,d);void cs.offsetWidth;navNow(g);fin(d,1)}catch(e){busy=0;try{clean(0)}catch(x){}return g0(g,s,np)}
-setTimeout(()=>{try{g0(g,s,np)}finally{try{clean(1)}catch(e){}busy=0}},TT*1000+30)}
+if(busy){clearTimeout(navTimer);navTimer=0;try{clean(0)}catch(e){}hard();busy=0;return g0(g,s,np)}
+if(np||f<0||n<0||n===f||mo()||B.classList.contains('yfs'))return g0(g,s,np);busy=1;const d=n>f?-1:1;try{prep(n);pos(0,d);void cs.offsetWidth;navNow(g);fin(d,1)}catch(e){busy=0;try{clean(0)}catch(x){}return g0(g,s,np)}
+navTimer=setTimeout(()=>{navTimer=0;try{g0(g,s,np)}finally{try{clean(1)}catch(e){}busy=0}},TT*1000+30)}
 function hard(){document.querySelectorAll('section').forEach(e=>{const p=e.style.position;if(p==='fixed'||p==='absolute')e.style.cssText=''});document.querySelectorAll('body>.sgh:not(#seg)').forEach(x=>x.remove());const sg=$('seg');if(sg)sg.style.visibility='';M.style.minHeight='';B.classList.remove('sl');fz=0;cs=nb=go_=gi_=null;pk=''}
 window.__swHard=hard;addEventListener('pagehide',()=>{sw=0;busy=0;hard()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&!busy){sw=0;hard()}});
 setInterval(()=>{try{if(!busy&&!sw&&(B.classList.contains('sl')||document.querySelector('section[style*="fixed"],section[style*="absolute"],body>.sgh:not(#seg)'))){try{clean(0)}catch(e){}hard()}else if(sw===2&&Date.now()-lm>4000){sw=0;busy=0;clean(0)}}catch(e){}},1500)}
