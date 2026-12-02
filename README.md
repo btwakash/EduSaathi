@@ -20,7 +20,7 @@
 | 🎬 | **Lectures** | Paste any YouTube link and watch inside the app. It remembers where you stopped. |
 | 🤖 | **AI Tutor** | Ask anything and get step-by-step answers in Hindi, Hinglish or English. |
 | 📝 | **AI Summariser** | Get short, clear summaries of videos and notes. |
-| ❓ | **Doubts** | Stuck on a question? Get it explained. |
+| ❓ | **AI Doubt Support** | Ask the AI tutor for clear explanations to your questions. |
 | 🗓️ | **Planner and Agenda** | Plan your study time and track daily tasks. |
 | 👥 | **Community and Career** | Connect with other students and explore career paths. |
 
